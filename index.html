@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qvetic 1.1</title>
   <meta name="description" content="Compact desktop apps in Python and Qvetic.">
-  <link rel="canonical" href="https://github.io">
+  <link id="canon" rel="canonical" href="">
   <style>
     :root { --bg: #1e1e2e; --card: #2a2a3c; --fg: #eaeaf5; --sub: #a6adc8; --acc: #7c3aed; --line: #3a3a52; --ok: #6ee7b7; }
     * { box-sizing: border-box; }
@@ -47,7 +47,7 @@
       <h1>Qvetic 1.1 Studio</h1>
       <p class="sub">Build desktop windows, gradients, styled text inputs, canvases, and Python hooks from single script files.</p>
       <div class="row">
-        <a class="btn pri" href="https://githubusercontent.com">Get 1.1 installer</a>
+        <a class="btn pri" data-dl="v11" href="#releases">Get 1.1 installer</a>
         <a class="btn" href="#releases">Release history</a>
       </div>
     </section>
@@ -70,12 +70,12 @@
         <div class="tile">
           <strong>Release 1.1 (14.1 MB)</strong>
           <p>Gradients, styled inputs, live highlighting, proportional scaling, and executable export.</p>
-          <p><a class="btn pri" href="https://githubusercontent.com">Download 1.1</a></p>
+          <p><a class="btn pri" data-dl="v11" href="#releases">Download 1.1</a></p>
         </div>
         <div class="tile">
           <strong>Release 1.0 (13.9 MB)</strong>
           <p>Core window builder, canvas drawing, image slots, math evaluation, and crash recovery.</p>
-          <p><a class="btn" href="https://githubusercontent.com">Download 1.0</a></p>
+          <p><a class="btn" data-dl="v10" href="#releases">Download 1.0</a></p>
           <div class="sum">SHA-256: 8bc1c7e625beca6ce0b1f5c6a82e7db01a0c80fb2fe84a6340fed7af51595a63</div>
         </div>
       </div>
@@ -83,6 +83,17 @@
   </main>
   <footer><div class="box">Qvetic Desktop Studio</div></footer>
   <script>
+    const owner = "mromanvtrex-cmyk";
+    const rawBase = ["https:/", "https://githubusercontent.com", owner].join("/");
+    const urls = {
+      v11: [rawBase, "Qvetic-program-v.1.1", "main", "site1", "QveticSetup1.1.exe"].join("/"),
+      v10: [rawBase, "Qvetic-program-v.1.0", "main", "site", "QveticSetup.exe"].join("/")
+    };
+    document.getElementById("canon").href = ["https:/", owner + ".github.io", "Qvetic-", ""].join("/");
+    document.querySelectorAll("[data-dl]").forEach((el) => {
+      el.href = urls[el.dataset.dl];
+    });
+
     const DEMOS = {
       "gradient.qvt": "Window<'460'px , '320'px:\n  WindowColor <color1:'#101827';color2:'#4c1d95';>\n  Print: 'Ready':\n>",
       "canvas.qvt": "Window<'460'px , '340'px:\n  Paint_field<'360'px, '200'px>\n>",
