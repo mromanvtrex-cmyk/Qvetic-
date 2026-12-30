@@ -4,305 +4,105 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qvetic 1.1</title>
-  <meta name="description" content="Windows desktop scripting with Qvetic 1.1.">
+  <meta name="description" content="Compact desktop apps in Python and Qvetic.">
   <link rel="canonical" href="https://github.io">
   <style>
-    :root {
-      --bg: #1e1e2e;
-      --panel: #2a2a3c;
-      --panel-2: #232334;
-      --fg: #eaeaf5;
-      --muted: #a6adc8;
-      --accent: #7c3aed;
-      --accent-soft: #a78bfa;
-      --border: #3a3a52;
-      --mint: #6ee7b7;
-    }
+    :root { --bg: #1e1e2e; --card: #2a2a3c; --fg: #eaeaf5; --sub: #a6adc8; --acc: #7c3aed; --line: #3a3a52; --ok: #6ee7b7; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.55;
-    }
-    a { color: var(--accent-soft); text-decoration: none; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(30, 30, 46, 0.92);
-      position: sticky;
-      top: 0;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 19px;
-      color: var(--fg);
-    }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--fg); }
-    .hero { padding: 64px 0 40px; text-align: center; }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--accent-soft);
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(32px, 5.5vw, 50px);
-      line-height: 1.1;
-    }
-    .lead {
-      max-width: 620px;
-      margin: 0 auto 26px;
-      color: var(--muted);
-      font-size: 17px;
-    }
-    .cta-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--fg);
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: #6d28d9; }
-    section { padding: 34px 0; }
-    h2 { margin: 0 0 14px; font-size: 25px; }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .tab {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--muted);
-      font-family: Consolas, monospace;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    pre {
-      margin: 0;
-      padding: 18px;
-      border-radius: 12px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      font-family: Consolas, "Cascadia Code", monospace;
-      font-size: 14px;
-      color: var(--mint);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .card code {
-      display: block;
-      font-family: Consolas, monospace;
-      font-size: 13px;
-      color: var(--accent-soft);
-      margin-bottom: 6px;
-      word-break: break-word;
-    }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .hash {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      word-break: break-all;
-    }
-    footer {
-      margin-top: 32px;
-      border-top: 1px solid var(--border);
-      padding: 22px 0;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
+    body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+    a { color: #c4b5fd; text-decoration: none; }
+    .box { max-width: 940px; margin: 0 auto; padding: 0 18px; }
+    header { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    nav { display: flex; gap: 16px; font-size: 14px; }
+    .hero { text-align: center; padding: 52px 0 32px; }
+    h1 { margin: 8px 0 12px; font-size: clamp(30px, 5vw, 46px); }
+    .sub { color: var(--sub); max-width: 560px; margin: 0 auto 22px; }
+    .row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn { padding: 10px 18px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font-weight: 600; cursor: pointer; display: inline-block; }
+    .pri { background: var(--acc); border-color: var(--acc); color: #fff; }
+    section { padding: 26px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 15px; }
+    .tile p { color: var(--sub); margin: 6px 0 0; font-size: 14px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    pre { margin: 0; padding: 16px; border-radius: 11px; background: var(--card); border: 1px solid var(--line); color: var(--ok); overflow-x: auto; font: 13px/1.5 Consolas, monospace; }
+    .sum { font-size: 11px; color: var(--sub); word-break: break-all; margin-top: 8px; }
+    footer { border-top: 1px solid var(--line); text-align: center; color: var(--sub); padding: 18px 0; margin-top: 24px; font-size: 13px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap nav">
-      <a class="brand" href="#">
-        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="30" cy="26" r="16" stroke="#7C3AED" stroke-width="6"/>
-          <path d="M41 37L51 47" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/>
-          <path d="M23 50L15 55L23 60M41 50L49 55L41 60" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Qvetic
-      </a>
-      <nav class="nav-links">
-        <a href="#examples">Examples</a>
-        <a href="#commands">Commands</a>
-        <a href="#versions">Versions</a>
-        <a href="#install">Install</a>
+    <div class="box top">
+      <a href="#"><strong>Qvetic</strong></a>
+      <nav>
+        <a href="#samples">Samples</a>
+        <a href="#syntax">Syntax</a>
+        <a href="#releases">Releases</a>
       </nav>
     </div>
   </header>
-
-  <main class="wrap">
+  <main class="box">
     <section class="hero">
-      <div class="badge">v1.1 · Windows</div>
-      <h1>Compact desktop windows from .qvt scripts</h1>
-      <p class="lead">
-        Write gradient windows, styled inputs, drawing canvases, math checks, and Python snippets in one studio.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com">Download v1.1</a>
-        <a class="btn" href="#versions">All versions</a>
+      <h1>Qvetic 1.1 Studio</h1>
+      <p class="sub">Build desktop windows, gradients, styled text inputs, canvases, and Python hooks from single script files.</p>
+      <div class="row">
+        <a class="btn pri" href="https://githubusercontent.com">Get 1.1 installer</a>
+        <a class="btn" href="#releases">Release history</a>
       </div>
     </section>
-
-    <section id="examples">
-      <h2>Examples</h2>
-      <div class="tabs" id="tabs"></div>
-      <pre id="code-view"></pre>
+    <section id="samples">
+      <h2>Samples</h2>
+      <div class="tabs" id="tab-bar"></div>
+      <pre id="viewer"></pre>
     </section>
-
-    <section id="commands">
-      <h2>Commands</h2>
+    <section id="syntax">
+      <h2>Highlights</h2>
       <div class="grid">
-        <div class="card"><code>Window&lt;'480'px , '400'px: ...&gt;</code><p>Opens a window sized in pixels.</p></div>
-        <div class="card"><code>WindowColor &lt;color1:'...';color2:'...';&gt;</code><p>Draws a two-stop vertical gradient backdrop.</p></div>
-        <div class="card"><code>Print: '...':</code><p>Places a text label inside the window.</p></div>
-        <div class="card"><code>Text: &lt;'Arial', '20'px, 'bold'&gt;:</code><p>Configures font family, pixel size, and style.</p></div>
-        <div class="card"><code>Color: '#A78BFA':</code><p>Colors the previous item or window.</p></div>
-        <div class="card"><code>Print_write&lt;'Consolas', '13'px, 'normal'&gt;:</code><p>Adds a multi-line text input widget.</p></div>
-        <div class="card"><code>Print_write_color &lt;bg:'...';fg:'...';&gt;</code><p>Sets background and text colors for input boxes.</p></div>
-        <div class="card"><code>Button&lt;'140',px '42'px&gt;</code><p>Creates a button that logs clicks.</p></div>
-        <div class="card"><code>Switch_button &lt;'140'px , '46'px&gt;:</code><p>Toggles a repeated While action on or off.</p></div>
-        <div class="card"><code>Paint_field&lt;'380'px, '240'px&gt;</code><p>Adds a canvas for mouse drawing and right-click clear.</p></div>
-        <div class="card"><code>Picture&lt;'path', '100'px, '100'px&gt;</code><p>Loads a local PNG, GIF, PPM, or PGM image.</p></div>
-        <div class="card"><code>Picture_create&lt;'180'px, '130'px&gt;</code><p>Adds a clickable slot to pick an image file.</p></div>
-        <div class="card"><code>Calc: '10 + 5 * 2':</code><p>Evaluates basic math and equality checks.</p></div>
-        <div class="card"><code>Py_run: '...' / Py_run&lt;...&gt;</code><p>Runs inline Python and logs printed output.</p></div>
+        <div class="tile"><code>WindowColor</code><p>Draws vertical two-color window backdrops.</p></div>
+        <div class="tile"><code>Print_write_color</code><p>Sets custom background and text colors for input fields.</p></div>
+        <div class="tile"><code>Export .exe</code><p>Packages scripts via PyInstaller using qveticexe.ico.</p></div>
       </div>
     </section>
-
-    <section id="versions">
-      <h2>Versions</h2>
+    <section id="releases">
+      <h2>Releases</h2>
       <div class="grid">
-        <div class="card">
-          <code>v1.1 · Current</code>
-          <p>
-            Adds WindowColor gradients, Print_write_color input styling, one-click Export .exe with qveticexe.ico,
-            live syntax colors, proportional resize scaling, and startup file loading.
-          </p>
-          <p style="margin-top: 12px;">
-            <a class="btn btn-primary" href="https://github.com/mromanvtrex-cmyk/Qvetic-program-v.1.1/blob/main/site1/QveticSetup1.1.exe">Download v1.1</a>
-          </p>
+        <div class="tile">
+          <strong>Release 1.1 (14.1 MB)</strong>
+          <p>Gradients, styled inputs, live highlighting, proportional scaling, and executable export.</p>
+          <p><a class="btn pri" href="https://githubusercontent.com">Download 1.1</a></p>
         </div>
-        <div class="card">
-          <code>v1.0 · First release</code>
-          <p>
-            Core window builder, text and input widgets, drawing canvas, image slots, Switch_button loops,
-            math evaluation, Python execution, and crash screen with Restart.
-          </p>
-          <p style="margin-top: 12px;">
-            <a class="btn" href="https://github.com/mromanvtrex-cmyk/Qvetic-program-v.1.0/blob/main/site/QveticSetup.exe">Download v1.0</a>
-          </p>
-          <div class="hash">
-            SHA-256: 8bc1c7e625beca6ce0b1f5c6a82e7db01a0c80fb2fe84a6340fed7af51595a63
-          </div>
+        <div class="tile">
+          <strong>Release 1.0 (13.9 MB)</strong>
+          <p>Core window builder, canvas drawing, image slots, math evaluation, and crash recovery.</p>
+          <p><a class="btn" href="https://githubusercontent.com">Download 1.0</a></p>
+          <div class="sum">SHA-256: 8bc1c7e625beca6ce0b1f5c6a82e7db01a0c80fb2fe84a6340fed7af51595a63</div>
         </div>
       </div>
-    </section>
-
-    <section id="install">
-      <h2>Build from source</h2>
-      <pre>python -m PyInstaller --onefile --noconsole --icon=qvetic.ico --name Qvetic Qvetic.py</pre>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">Qvetic Studio · v1.1</div>
-  </footer>
-
+  <footer><div class="box">Qvetic Desktop Studio</div></footer>
   <script>
-    const SAMPLES = {
-      "theme_studio.qvt": `-- Gradient window and styled input
-Window<'500'px , '420'px:
-    WindowColor <color1:'#0F172A';color2:'#4C1D95';>
-    Print: 'Theme Studio':
-    Print_write<'Consolas', '13'px, 'normal'>:
-    Print_write_color <bg:'#111827';fg:'#6EE7B7';>
->`,
-      "sketchpad.qvt": `-- Drawing canvas sample
-Window<'460'px , '380'px:
-    Print: 'Sketchpad':
-    Paint_field<'360'px, '220'px>
-    Button<'140',px '40'px>
->`,
-      "calculator.qvt": `-- Arithmetic sample
-Window<'440'px , '320'px:
-    Calc: '12 * 4 + 2':
-    Calc: '9 * 9 = 81':
->`
+    const DEMOS = {
+      "gradient.qvt": "Window<'460'px , '320'px:\n  WindowColor <color1:'#101827';color2:'#4c1d95';>\n  Print: 'Ready':\n>",
+      "canvas.qvt": "Window<'460'px , '340'px:\n  Paint_field<'360'px, '200'px>\n>",
+      "math.qvt": "Window<'420'px , '260'px:\n  Calc: '14 * 3 = 42':\n>"
     };
-    const tabsEl = document.getElementById("tabs");
-    const codeEl = document.getElementById("code-view");
-    const names = Object.keys(SAMPLES);
-    function selectSample(name) {
-      codeEl.textContent = SAMPLES[name];
-      for (const b of tabsEl.children) {
-        b.classList.toggle("active", b.textContent === name);
-      }
-    }
-    for (const name of names) {
-      const btn = document.createElement("button");
-      btn.className = "tab";
-      btn.textContent = name;
-      btn.onclick = () => selectSample(name);
-      tabsEl.appendChild(btn);
-    }
-    selectSample(names[0]);
+    const bar = document.getElementById("tab-bar");
+    const out = document.getElementById("viewer");
+    const keys = Object.keys(DEMOS);
+    const pick = (k) => {
+      out.textContent = DEMOS[k];
+      [...bar.children].forEach((el) => el.classList.toggle("pri", el.textContent === k));
+    };
+    keys.forEach((k) => {
+      const b = document.createElement("button");
+      b.className = "btn";
+      b.textContent = k;
+      b.onclick = () => pick(k);
+      bar.appendChild(b);
+    });
+    pick(keys[0]);
   </script>
 </body>
 </html>
