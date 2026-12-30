@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qvetic — Desktop GUI & Scripting Studio</title>
-  <meta name="description" content="Qvetic is a lightweight desktop GUI and scripting language with Qvetic Studio for Windows.">
+  <title>Qvetic 1.1</title>
+  <meta name="description" content="Windows desktop scripting with Qvetic 1.1.">
+  <link rel="canonical" href="https://github.io">
   <style>
     :root {
       --bg: #1e1e2e;
@@ -48,10 +49,10 @@
       font-size: 19px;
       color: var(--fg);
     }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--fg); }
-    .hero { padding: 68px 0 44px; text-align: center; }
+    .hero { padding: 64px 0 40px; text-align: center; }
     .badge {
       display: inline-block;
       padding: 4px 12px;
@@ -60,19 +61,18 @@
       border: 1px solid var(--border);
       color: var(--accent-soft);
       font-size: 13px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     h1 {
       margin: 0 0 14px;
-      font-size: clamp(34px, 6vw, 54px);
+      font-size: clamp(32px, 5.5vw, 50px);
       line-height: 1.1;
-      letter-spacing: -0.02em;
     }
     .lead {
-      max-width: 640px;
-      margin: 0 auto 28px;
+      max-width: 620px;
+      margin: 0 auto 26px;
       color: var(--muted);
-      font-size: 18px;
+      font-size: 17px;
     }
     .cta-row {
       display: flex;
@@ -82,10 +82,10 @@
     }
     .btn {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--fg);
@@ -97,8 +97,8 @@
       color: #fff;
     }
     .btn-primary:hover { background: #6d28d9; }
-    section { padding: 36px 0; }
-    h2 { margin: 0 0 16px; font-size: 26px; }
+    section { padding: 34px 0; }
+    h2 { margin: 0 0 14px; font-size: 25px; }
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -151,10 +151,16 @@
       word-break: break-word;
     }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hash {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+    }
     footer {
-      margin-top: 36px;
+      margin-top: 32px;
       border-top: 1px solid var(--border);
-      padding: 24px 0;
+      padding: 22px 0;
       color: var(--muted);
       font-size: 13px;
       text-align: center;
@@ -175,6 +181,7 @@
       <nav class="nav-links">
         <a href="#examples">Examples</a>
         <a href="#commands">Commands</a>
+        <a href="#versions">Versions</a>
         <a href="#install">Install</a>
       </nav>
     </div>
@@ -182,18 +189,14 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="badge">Qvetic Studio v1.0 · .qvt scripts</div>
-      <h1>Build desktop windows with angle brackets and single quotes</h1>
+      <div class="badge">v1.1 Â· Windows</div>
+      <h1>Compact desktop windows from .qvt scripts</h1>
       <p class="lead">
-        Qvetic pairs a compact GUI scripting syntax with Qvetic Studio for Windows —
-        complete with drawing canvases, inline math, Python blocks, and a custom crash screen.
+        Write gradient windows, styled inputs, drawing canvases, math checks, and Python snippets in one studio.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/mromanvtrex-cmyk/Qvetic-/releases/download/v1.0/QveticSetup.exe">Download QveticSetup.exe</a>
-<p style="margin: 12px 0 0; font-size: 12px; color: #a6adc8; word-break: break-all;">
-  SHA-256: <code>8bc1c7e625beca6ce0b1f5c6a82e7db01a0c80fb2fe84a6340fed7af51595a63</code>
-</p>
-        <a class="btn" href="#commands">Command Library</a>
+        <a class="btn btn-primary" href="https://github.com">Download v1.1</a>
+        <a class="btn" href="#versions">All versions</a>
       </div>
     </section>
 
@@ -204,69 +207,83 @@
     </section>
 
     <section id="commands">
-      <h2>Command Library</h2>
+      <h2>Commands</h2>
       <div class="grid">
-        <div class="card"><code>Window&lt;'480'px , '400'px: ...&gt;</code><p>Creates a window with pixel dimensions and inner commands (alias <code>Wind&lt;...&gt;</code>).</p></div>
-        <div class="card"><code>Print: '...':</code><p>Adds a text label inside the current window.</p></div>
-        <div class="card"><code>Text: &lt;'Arial', '20'px, 'bold'&gt;:</code><p>Sets font family, size in px, and style for the preceding label.</p></div>
-        <div class="card"><code>Color: '#A78BFA':</code><p>Applies a color to the preceding widget or window background.</p></div>
-        <div class="card"><code>Print_write&lt;'Consolas', '13'px, 'normal'&gt;:</code><p>Creates a styled text input field.</p></div>
-        <div class="card"><code>Button&lt;'140',px '42'px&gt;</code><p>Adds a clickable button that logs clicks to the window list.</p></div>
-        <div class="card"><code>Switch_button &lt;'140'px , '46'px&gt;:</code><p>Adds an ON/OFF toggle driving a <code>While 'N':</code> or <code>While 'inf':</code> loop.</p></div>
-        <div class="card"><code>Paint_field&lt;'380'px, '240'px&gt;</code><p>Creates a drawing canvas (LMB to draw, RMB to clear).</p></div>
-        <div class="card"><code>Picture&lt;'path', '100'px, '100'px&gt;</code><p>Displays a PNG/GIF/PPM/PGM image scaled to fit.</p></div>
-        <div class="card"><code>Picture_create&lt;'180'px, '130'px&gt;</code><p>Creates a clickable slot to insert an image from disk.</p></div>
-        <div class="card"><code>Calc: '10 + 5 * 2':</code><p>Evaluates <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and checks equality with <code>=</code>.</p></div>
-        <div class="card"><code>Py_run: '...' / Py_run&lt;...&gt;</code><p>Runs Python code and redirects stdout into the Qvetic log box.</p></div>
+        <div class="card"><code>Window&lt;'480'px , '400'px: ...&gt;</code><p>Opens a window sized in pixels.</p></div>
+        <div class="card"><code>WindowColor &lt;color1:'...';color2:'...';&gt;</code><p>Draws a two-stop vertical gradient backdrop.</p></div>
+        <div class="card"><code>Print: '...':</code><p>Places a text label inside the window.</p></div>
+        <div class="card"><code>Text: &lt;'Arial', '20'px, 'bold'&gt;:</code><p>Configures font family, pixel size, and style.</p></div>
+        <div class="card"><code>Color: '#A78BFA':</code><p>Colors the previous item or window.</p></div>
+        <div class="card"><code>Print_write&lt;'Consolas', '13'px, 'normal'&gt;:</code><p>Adds a multi-line text input widget.</p></div>
+        <div class="card"><code>Print_write_color &lt;bg:'...';fg:'...';&gt;</code><p>Sets background and text colors for input boxes.</p></div>
+        <div class="card"><code>Button&lt;'140',px '42'px&gt;</code><p>Creates a button that logs clicks.</p></div>
+        <div class="card"><code>Switch_button &lt;'140'px , '46'px&gt;:</code><p>Toggles a repeated While action on or off.</p></div>
+        <div class="card"><code>Paint_field&lt;'380'px, '240'px&gt;</code><p>Adds a canvas for mouse drawing and right-click clear.</p></div>
+        <div class="card"><code>Picture&lt;'path', '100'px, '100'px&gt;</code><p>Loads a local PNG, GIF, PPM, or PGM image.</p></div>
+        <div class="card"><code>Picture_create&lt;'180'px, '130'px&gt;</code><p>Adds a clickable slot to pick an image file.</p></div>
+        <div class="card"><code>Calc: '10 + 5 * 2':</code><p>Evaluates basic math and equality checks.</p></div>
+        <div class="card"><code>Py_run: '...' / Py_run&lt;...&gt;</code><p>Runs inline Python and logs printed output.</p></div>
+      </div>
+    </section>
+
+    <section id="versions">
+      <h2>Versions</h2>
+      <div class="grid">
+        <div class="card">
+          <code>v1.1 Â· Current</code>
+          <p>
+            Adds WindowColor gradients, Print_write_color input styling, one-click Export .exe with qveticexe.ico,
+            live syntax colors, proportional resize scaling, and startup file loading.
+          </p>
+          <p style="margin-top: 12px;">
+            <a class="btn btn-primary" href="https://github.com">Download v1.1</a>
+          </p>
+        </div>
+        <div class="card">
+          <code>v1.0 Â· First release</code>
+          <p>
+            Core window builder, text and input widgets, drawing canvas, image slots, Switch_button loops,
+            math evaluation, Python execution, and crash screen with Restart.
+          </p>
+          <p style="margin-top: 12px;">
+            <a class="btn" href="https://github.com">Download v1.0</a>
+          </p>
+          <div class="hash">
+            SHA-256: 8bc1c7e625beca6ce0b1f5c6a82e7db01a0c80fb2fe84a6340fed7af51595a63
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="install">
-      <h2>Quick Start</h2>
-      <pre>-- Run code inside Qvetic Studio: Ctrl+Enter
--- Comments start with double minus until end of line
--- Build from source:
-python -m PyInstaller --onefile --noconsole --icon=qvetic.ico --name Qvetic Qvetic.py</pre>
+      <h2>Build from source</h2>
+      <pre>python -m PyInstaller --onefile --noconsole --icon=qvetic.ico --name Qvetic Qvetic.py</pre>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">qvetic.net · Qvetic Language &amp; Qvetic Studio v1.0</div>
+    <div class="wrap">Qvetic Studio Â· v1.1</div>
   </footer>
 
   <script>
     const SAMPLES = {
-      "sketchpad.qvt": `-- Qvetic Sketchpad: hold LMB to draw, RMB to clear
-Window<'480'px , '460'px:
-    Print: 'Qvetic Sketchpad':
-    Text: <'Arial', '20'px, 'bold'>:
-    Color: '#A78BFA':
-    Paint_field<'380'px, '240'px>
-    Color: '#A78BFA':
+      "theme_studio.qvt": `-- Gradient window and styled input
+Window<'500'px , '420'px:
+    WindowColor <color1:'#0F172A';color2:'#4C1D95';>
+    Print: 'Theme Studio':
+    Print_write<'Consolas', '13'px, 'normal'>:
+    Print_write_color <bg:'#111827';fg:'#6EE7B7';>
+>`,
+      "sketchpad.qvt": `-- Drawing canvas sample
+Window<'460'px , '380'px:
+    Print: 'Sketchpad':
+    Paint_field<'360'px, '220'px>
     Button<'140',px '40'px>
-    Color: '#6366F1':
 >`,
-      "calculator.qvt": `-- Qvetic Calculator: +, -, *, / and equality check '='
-Window<'480'px , '400'px:
-    Print: 'Qvetic Calculator':
-    Text: <'Arial', '20'px, 'bold'>:
-    Color: '#A78BFA':
-    Calc: '10 + 5 * 2':
-    Calc: '100 - 37':
-    Calc: '144 / 12':
-    Calc: '6 * 7 = 42':
-    Py_run: 'print("Calculations complete")':
->`,
-      "gallery.qvt": `-- Qvetic Gallery: image path and clickable insert slot
-Window<'480'px , '500'px:
-    Print: 'Qvetic Gallery':
-    Text: <'Arial', '20'px, 'bold'>:
-    Color: '#A78BFA':
-    Picture<'C:/Qvetic/logo.png', '100'px, '100'px>
-    Picture_create<'180'px, '130'px>
-    Color: '#3B82F6':
-    Switch_button <'140'px , '44'px>:
-        While '3': Print: 'Gallery ready';
+      "calculator.qvt": `-- Arithmetic sample
+Window<'440'px , '320'px:
+    Calc: '12 * 4 + 2':
+    Calc: '9 * 9 = 81':
 >`
     };
     const tabsEl = document.getElementById("tabs");
